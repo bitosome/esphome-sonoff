@@ -5,7 +5,7 @@ substitutions:
   device_model_base: "Switchman M5-1C, WS2812"
   device_model_sensor_suffix: ""
   device_model: "${device_model_base}${device_model_sensor_suffix}"
-  package_version: "v8.0.1"
+  package_version: "v8.0.2"
 
   wifi_ssid: !secret wifi_ssid
   wifi_password: !secret wifi_password
@@ -56,6 +56,8 @@ substitutions:
 
   indicator_animation_step: "0.08"
   indicator_animation_tick: 120ms
+  # Disable when the HA action target contains this channel (prevents command echoes).
+  channel_a_forward_remote_actions: "true"
   channel_a_on_service: ""
   channel_a_on_entity: ""
 
@@ -143,6 +145,10 @@ globals:
     type: bool
     restore_value: false
     initial_value: "false"
+  - id: channel_a_physical_press
+    type: bool
+    restore_value: false
+    initial_value: "false"
   - id: channel_a_suppress
     type: bool
     restore_value: false
@@ -192,10 +198,12 @@ switch:
       - script.execute:
           id: channel_a_apply_state
           target_state: true
+          send_actions: !lambda 'return id(channel_a_physical_press) || ${channel_a_forward_remote_actions};'
     on_turn_off:
       - script.execute:
           id: channel_a_apply_state
           target_state: false
+          send_actions: !lambda 'return id(channel_a_physical_press) || ${channel_a_forward_remote_actions};'
 
 light:
   - platform: esp32_rmt_led_strip
@@ -323,6 +331,7 @@ binary_sensor:
       - lambda: 'id(channel_a_hold_triggered) = false;'
       - script.execute: channel_a_hold_check
     on_release:
+      - script.stop: channel_a_hold_check
       - if:
           condition:
             lambda: 'return !id(channel_a_hold_triggered);'
@@ -331,7 +340,10 @@ binary_sensor:
                 condition:
                   lambda: 'return id(channel_a_mode).active_index() == 0;'
                 then:
-                  - switch.toggle: channel_a_state
+                  - lambda: |-
+                      id(channel_a_physical_press) = true;
+                      id(channel_a_state).toggle();
+                      id(channel_a_physical_press) = false;
                 else:
                   - if:
                       condition:
@@ -347,7 +359,10 @@ binary_sensor:
                                   data:
                                     entity_id: "${master_channel_a_state_entity}"
                             else:
-                              - switch.toggle: channel_a_state
+                              - lambda: |-
+                                  id(channel_a_physical_press) = true;
+                                  id(channel_a_state).toggle();
+                                  id(channel_a_physical_press) = false;
                       else:
                         - logger.log:
                             level: WARN
@@ -557,6 +572,7 @@ script:
   - id: channel_a_apply_state
     parameters:
       target_state: bool
+      send_actions: bool
     then:
       - if:
           condition:
@@ -575,11 +591,15 @@ script:
                 then:
                   - if:
                       condition:
-                        lambda: 'return target_state;'
+                        lambda: 'return send_actions;'
                       then:
-                        - script.execute: channel_a_on_action
-                      else:
-                        - script.execute: channel_a_off_action
+                        - if:
+                            condition:
+                              lambda: 'return target_state;'
+                            then:
+                              - script.execute: channel_a_on_action
+                            else:
+                              - script.execute: channel_a_off_action
                   - if:
                       condition:
                         lambda: 'return id(channel_a_mode).active_index() == 0 && id(relay_a).state != target_state;'

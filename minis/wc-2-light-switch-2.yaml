@@ -13,7 +13,7 @@ substitutions:
 
   default_channel_a_mode: "Coupled"
   default_channel_a_relay_target_mode: "Off"
-  
+
   role: "master"
 
 packages:

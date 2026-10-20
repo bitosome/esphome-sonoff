@@ -13,7 +13,7 @@ substitutions:
 
   default_channel_a_mode: "Decoupled"
   default_channel_a_relay_target_mode: "Off"
-  
+
   role: "slave"
   master_entity_base: "living_room_light_switch_1"
 

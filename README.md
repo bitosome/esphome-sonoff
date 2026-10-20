@@ -186,3 +186,11 @@ channel_b_hold_entity: "script.robot_clean_full_home"
 For a particular room, choose its corresponding wrapper script, for example `script.robot_clean_office`. The firmware package needs no robot-specific logic; the wrapper stores all preset/settings data. Do not point the switch directly at a Roborock routine button or `vacuum.start`, because that bypasses the queue controller. Do not use `input_boolean.switch`, which is not a Home Assistant action.
 
 The [robot card's switch integration guide](https://github.com/bitosome/robot-vacuum-cleaner-card/blob/main/docs/switch-presets.md) includes saved-preset and manual-plan wrappers. Install and validate the HA scripts before compiling/uploading a switch configuration that references them. Existing firmware using a legacy input button can keep working through an HA compatibility automation routed to the same controller; no firmware update is needed just to migrate that path.
+
+### Preventing Home Assistant group feedback
+
+When a configured on/off action targets a group containing the same virtual channel, set `channel_a_forward_remote_actions: "false"` (or `channel_b_forward_remote_actions` for channel B). Physical button presses still run the configured action. Incoming Home Assistant state commands update the channel, relay and indicator without forwarding another action into the group. Control that group from Home Assistant rather than using the channel as an action proxy. The default remains `true` for existing action-proxy configurations.
+
+Release v8.0.2 enables this protection in the WC 2 mirror mini. Install rebuilt firmware as well as the mini configuration; updating YAML alone does not change a running device. Button release also cancels a pending hold timer, so a later press cannot inherit it.
+
+Run the offline feedback regression with `python -m unittest discover -s test -v`. It reproduces delayed group-echo oscillation and checks both channel templates without operating a physical switch.

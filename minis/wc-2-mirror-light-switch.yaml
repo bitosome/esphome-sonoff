@@ -2,6 +2,9 @@ substitutions:
   device_friendly_name: "WC 2 mirror light switch"
   device_name: "wc-2-mirror-light-switch"
 
+  # The HA mirror group includes this virtual channel; only physical presses forward actions.
+  channel_a_forward_remote_actions: "false"
+
   channel_a_on_service: "light.turn_on"
   channel_a_on_entity: "light.wc_2_mirror_light"
 

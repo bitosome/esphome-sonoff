@@ -27,3 +27,6 @@ jobs:
 
       - name: Run local lint suite
         run: make lint
+
+      - name: Check delayed group feedback regression
+        run: python -m unittest discover -s test -v

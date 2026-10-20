@@ -1,5 +1,5 @@
 YAML_FILES := $(sort $(wildcard *.yaml) $(wildcard minis/*.yaml))
-ESPHOME_CONFIGS := switchman_m5_1_gang.yaml switchman_m5_2_gang.yaml thp-experiment.yaml
+ESPHOME_CONFIGS := switchman_m5_1_gang.yaml switchman_m5_2_gang.yaml
 
 .PHONY: lint lint-yaml lint-esphome
 
