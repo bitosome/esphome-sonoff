@@ -20,9 +20,9 @@ substitutions:
   channel_b_off_service: "scene.turn_on"
   channel_b_off_entity: "scene.at_home"
 
-  # Stable HA entrypoint; the selected robot preset is configured in Home Assistant.
-  channel_b_hold_service: "script.turn_on"
-  channel_b_hold_entity: "script.robot_vacuum_cleaner_preset"
+  # Integration-owned shared plan: hold to start, hold again to cancel and dock.
+  channel_b_hold_service: "button.press"
+  channel_b_hold_entity: "button.kurwa_cleaning_plan"
 
   default_channel_b_mode: "Decoupled"
   default_channel_b_relay_target_mode: "Off"
