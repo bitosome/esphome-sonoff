@@ -74,19 +74,19 @@ The SHT4x package exposes package vars such as `sht4x_temperature_offset`, `sht4
 
 ### Bluetooth proxy
 
-The Bluetooth proxy is off by default. To enable it on one switch, list `switchman_m5_bluetooth_proxy.yaml` in that
-mini's `packages.remote_package.files` **after** the base package, then rebuild and flash the device:
+The Bluetooth proxy is off by default. To enable it on one switch, set the option in that mini's `substitutions`,
+then rebuild and flash the device:
 
 ```yaml
-    files:
-      - switchman_m5_1_gang.yaml
-      - switchman_m5_bluetooth_proxy.yaml
+substitutions:
+  bluetooth_proxy_enabled: "true"
 ```
 
-The package adds `esp32_ble_tracker` (passive scan) and `bluetooth_proxy` with active connections, appends
-` + BT proxy` to the device model string and changes Wi-Fi `power_save_mode` from `none` to `light`, which Wi-Fi and
-Bluetooth coexistence on the single ESP32 radio requires. Listing it before the base package leaves power save at
-`none`. Package vars: `bluetooth_proxy_active` (default `"true"`) and `bluetooth_scan_active` (default `"false"`).
+When enabled, the base package pulls in `switchman_m5_bluetooth_proxy.yaml` (`esp32_ble_tracker` with passive scan and
+`bluetooth_proxy` with active connections), appends ` + BT proxy` to the device model string and changes Wi-Fi
+`power_save_mode` from `none` to `light`, which Wi-Fi and Bluetooth coexistence on the single ESP32 radio requires.
+When it is `"false"` or absent, nothing Bluetooth-related is compiled in. The option relies on substitutions in package
+includes and needs ESPHome 2026.11 or newer (older versions such as 2026.3 fail to load the base package).
 
 ### SHT4x Calibration Mapping
 
