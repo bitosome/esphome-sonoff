@@ -9,6 +9,7 @@ substitutions so each device can be configured with a small "mini" file.
 - Home Assistant configurable LED colors and brightness for on, connecting, and hold states
 - Optional tracked-state LED package for mirroring another Home Assistant entity on a channel LED
 - SHT4X temperature and humidity sensor support
+- Optional Bluetooth proxy package (off unless a mini lists it)
 - Placeholder secrets and linting defaults for safer configuration management
 - Local `make lint` checks for YAML linting and ESPHome config validation
 - GitHub Actions runs the same lint path on pushes and pull requests
@@ -70,6 +71,22 @@ packages:
 Before building locally, copy `secrets.yaml.example` to `secrets.yaml` and adjust the values.
 Include `switchman_m5_sht4x.yaml` in a mini's `packages.remote_package.files` list to build in the SHT4x sensor and add ` + SHT4x` to the device model string. Omit that file to exclude the sensor.
 The SHT4x package exposes package vars such as `sht4x_temperature_offset`, `sht4x_humidity_offset`, and `sht4x_update_interval` so production configs can tune enclosure bias without editing the shared package.
+
+### Bluetooth proxy
+
+The Bluetooth proxy is off by default. To enable it on one switch, list `switchman_m5_bluetooth_proxy.yaml` in that
+mini's `packages.remote_package.files` **after** the base package, then rebuild and flash the device:
+
+```yaml
+    files:
+      - switchman_m5_1_gang.yaml
+      - switchman_m5_bluetooth_proxy.yaml
+```
+
+The package adds `esp32_ble_tracker` (passive scan) and `bluetooth_proxy` with active connections, appends
+` + BT proxy` to the device model string and changes Wi-Fi `power_save_mode` from `none` to `light`, which Wi-Fi and
+Bluetooth coexistence on the single ESP32 radio requires. Listing it before the base package leaves power save at
+`none`. Package vars: `bluetooth_proxy_active` (default `"true"`) and `bluetooth_scan_active` (default `"false"`).
 
 ### SHT4x Calibration Mapping
 

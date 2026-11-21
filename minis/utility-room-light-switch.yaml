@@ -21,4 +21,5 @@ packages:
     files:
       - switchman_m5_1_gang.yaml
       # - switchman_m5_sht4x.yaml
+      - switchman_m5_bluetooth_proxy.yaml
     refresh: 0s

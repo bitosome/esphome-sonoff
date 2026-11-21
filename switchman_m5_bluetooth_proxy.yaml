@@ -1,0 +1,19 @@
+# Optional Bluetooth proxy. List this file after the base package in a mini's
+# `packages.remote_package.files` to build it in; omit it to leave the proxy out.
+substitutions:
+  device_model_bluetooth_suffix: " + BT proxy"
+
+defaults:
+  bluetooth_proxy_active: "true"
+  bluetooth_scan_active: "false"
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: ${bluetooth_scan_active}
+
+bluetooth_proxy:
+  active: ${bluetooth_proxy_active}
+
+# Wi-Fi and Bluetooth share one radio; coexistence needs Wi-Fi modem sleep.
+wifi:
+  power_save_mode: light
