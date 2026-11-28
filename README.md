@@ -88,6 +88,20 @@ When enabled, the base package pulls in `switchman_m5_bluetooth_proxy.yaml` (`es
 When it is `"false"` or absent, nothing Bluetooth-related is compiled in. The option relies on substitutions in package
 includes and needs ESPHome 2026.11 or newer (older versions such as 2026.3 fail to load the base package).
 
+To keep a BLE device on one particular proxy, list its address in `bluetooth_proxy_exclude` on the other proxy
+switches that can hear it. The `bluetooth_proxy_filter` component in `components/` drops that device's advertisements
+before they are forwarded, and Home Assistant only connects through a proxy that heard the device, so it never connects
+through those switches. The trade-off: when the device's own proxy is offline, there is no fallback.
+
+```yaml
+substitutions:
+  bluetooth_proxy_enabled: "true"
+  bluetooth_proxy_exclude: ["B0:44:9C:17:73:8D"]
+```
+
+The component is fetched from `github://bitosome/esphome-sonoff@main` (`bluetooth_proxy_components_source`); point that
+at a local `components/` folder to build unpushed changes.
+
 ### SHT4x Calibration Mapping
 
 Current Aqara THP reference to switch SHT4x calibration mapping:

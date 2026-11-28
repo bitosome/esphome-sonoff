@@ -1,9 +1,22 @@
 # Bluetooth proxy. Included by the base package when a device sets
 # `bluetooth_proxy_enabled: "true"` in its substitutions. The base package also
 # moves Wi-Fi power save to `light` in that case.
+#
+# `bluetooth_proxy_exclude` lists BLE addresses this proxy must not forward.
+# Home Assistant only connects through a proxy that heard the device, so a
+# device listed here is never connected through this switch. Use it to keep a
+# lock on the switch in its own room.
+external_components:
+  - source: ${bluetooth_proxy_components_source}
+    components: [bluetooth_proxy_filter]
+    refresh: 0s
+
 esp32_ble_tracker:
   scan_parameters:
     active: false
 
 bluetooth_proxy:
   active: true
+
+bluetooth_proxy_filter:
+  exclude: ${bluetooth_proxy_exclude}

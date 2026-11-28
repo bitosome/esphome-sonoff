@@ -6,10 +6,14 @@ substitutions:
   device_model_sensor_suffix: ""
   device_model_bluetooth_suffix: "${ ' + BT proxy' if (bluetooth_proxy_enabled | string | lower) == 'true' else '' }"
   device_model: "${device_model_base}${device_model_sensor_suffix}${device_model_bluetooth_suffix}"
-  package_version: "v8.2.0"
+  package_version: "v8.3.0"
 
   # Set to "true" in a device file to build in the Bluetooth proxy (needs ESPHome 2026.11+).
   bluetooth_proxy_enabled: "false"
+  # BLE addresses the proxy must not forward, so HA never connects to them through this switch.
+  bluetooth_proxy_exclude: []
+  # Where the proxy filter component comes from; tests point this at the local checkout.
+  bluetooth_proxy_components_source: "github://bitosome/esphome-sonoff@main"
 
   wifi_ssid: !secret wifi_ssid
   wifi_password: !secret wifi_password

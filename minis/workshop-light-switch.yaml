@@ -15,6 +15,8 @@ substitutions:
   default_channel_a_relay_target_mode: "Off"
 
   bluetooth_proxy_enabled: "true"
+  # Keep the utility room Yale Linus L2 on its own room's switch.
+  bluetooth_proxy_exclude: ["B0:44:9C:17:73:73"]
 
 packages:
   remote_package:
