@@ -1,5 +1,5 @@
 YAML_FILES := $(sort $(wildcard *.yaml) $(wildcard minis/*.yaml))
-ESPHOME_CONFIGS := switchman_m5_1_gang.yaml switchman_m5_2_gang.yaml
+ESPHOME_CONFIGS := switchman_m5_1_gang.yaml switchman_m5_2_gang.yaml switchman_m5_3_gang.yaml
 
 .PHONY: lint lint-yaml lint-esphome
 
@@ -14,5 +14,5 @@ lint-esphome:
 	@test -f secrets.yaml || { echo "Missing secrets.yaml. Create it first: cp secrets.yaml.example secrets.yaml"; exit 1; }
 	@for file in $(ESPHOME_CONFIGS); do \
 		echo "Validating $$file"; \
-		esphome config $$file; \
+		esphome config $$file || exit 1; \
 	done

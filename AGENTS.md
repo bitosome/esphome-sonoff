@@ -1,6 +1,6 @@
 # esphome-sonoff
 
-Shared ESPHome packages for Sonoff SwitchMan M5 1-gang and 2-gang switches, plus `minis/` per-device files.
+Shared ESPHome packages for Sonoff SwitchMan M5 1-gang, 2-gang and 3-gang switches, plus `minis/` per-device files.
 
 <!-- workspace-pointer -->
 ## Shared workspace rules

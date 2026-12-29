@@ -20,7 +20,7 @@ def load(name):
 
 class BluetoothProxyTests(unittest.TestCase):
     def test_base_packages_default_to_no_exclusions(self):
-        for file in ("switchman_m5_1_gang.yaml", "switchman_m5_2_gang.yaml"):
+        for file in ("switchman_m5_1_gang.yaml", "switchman_m5_2_gang.yaml", "switchman_m5_3_gang.yaml"):
             with self.subTest(file=file):
                 subs = load(file)["substitutions"]
                 self.assertEqual(subs["bluetooth_proxy_enabled"], "false")

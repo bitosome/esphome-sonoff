@@ -6,7 +6,7 @@ substitutions:
   device_model_sensor_suffix: ""
   device_model_bluetooth_suffix: "${ ' + BT proxy' if (bluetooth_proxy_enabled | string | lower) == 'true' else '' }"
   device_model: "${device_model_base}${device_model_sensor_suffix}${device_model_bluetooth_suffix}"
-  package_version: "v8.3.0"
+  package_version: "v8.4.0"
 
   # Set to "true" in a device file to build in the Bluetooth proxy (needs ESPHome 2026.11+).
   bluetooth_proxy_enabled: "false"

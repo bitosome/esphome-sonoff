@@ -1,7 +1,7 @@
 # ESPHome Sonoff SwitchMan M5 Templates
 
 This repository contains reusable ESPHome packages for Sonoff's SwitchMan M5 wall switches.
-It provides separate templates for the **1‑gang** and **2‑gang** models that expose common
+It provides separate templates for the **1‑gang**, **2‑gang** and **3‑gang** models that expose common
 substitutions so each device can be configured with a small "mini" file.
 
 ## Features
@@ -42,6 +42,22 @@ substitutions so each device can be configured with a small "mini" file.
   enable Channel B's connecting profile.
 - The default color settings are grouped as per-profile YAML dictionaries in `substitutions`, so each profile can be overridden as one logical block.
 - LED profile defaults are automatically seeded into Home Assistant on first boot and again on OTA reflashes. After that, Home Assistant changes persist across normal reboots.
+
+### 3-gang
+
+`switchman_m5_3_gang.yaml` has the same functions as the 2-gang package, with a third channel:
+
+| Channel | Button | Button pin | Relay pin | LED in the chain |
+| --- | --- | --- | --- | --- |
+| A | left | GPIO4 | GPIO23 | 0 |
+| B | middle | GPIO0 | GPIO19 | 1 |
+| C | right | GPIO15 | GPIO22 | 2 |
+
+GPIO0 also starts the bootloader: do not hold the middle button while the power comes on.
+
+The LED positions are settings (`indicator_num_leds`, `indicator_a_index`, `indicator_b_index`, `indicator_c_index`). The
+custom control board with five LEDs needs `"5"` and `"0"`, `"2"`, `"4"`. Only channel A shows the connecting animation by
+default. The tracked-state package works on all three channels (`display_channel_id` `"a"`, `"b"` or `"c"`).
 
 ## Usage
 Create a per-device YAML that defines the required substitutions and pulls in the
@@ -178,7 +194,7 @@ The generated Home Assistant config light is named per display channel, for exam
 Tracked-state variables:
 
 - `tracked_entity_id`: The Home Assistant entity whose on/off state should be displayed.
-- `display_channel_id`: Which local channel LED should display that tracked state. This cannot be derived safely from `tracked_entity_id`, because the tracked entity name does not tell the package whether you want it rendered on Channel A LED or Channel B LED.
+- `display_channel_id`: Which local channel LED should display that tracked state. This cannot be derived safely from `tracked_entity_id`, because the tracked entity name does not tell the package whether you want it rendered on the Channel A, B or C LED.
 
 The package derives its internal ESPHome IDs from the tracked entity object id automatically, but the user-facing Home Assistant config light name stays channel-based.
 

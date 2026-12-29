@@ -32,7 +32,7 @@ def walk(value):
 
 class FeedbackTests(unittest.TestCase):
     def test_origin_is_captured_before_state_callback_and_release_cancels_hold(self):
-        for file, channels in [("switchman_m5_1_gang.yaml", "a"), ("switchman_m5_2_gang.yaml", "ab")]:
+        for file, channels in [("switchman_m5_1_gang.yaml", "a"), ("switchman_m5_2_gang.yaml", "ab"), ("switchman_m5_3_gang.yaml", "abc")]:
             config = load(file)
             for channel in channels:
                 with self.subTest(file=file, channel=channel):

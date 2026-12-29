@@ -2,7 +2,9 @@ defaults:
   tracked_entity_id: "switch.example_channel_state"
   tracked_entity_object_id: ${ tracked_entity_id.split('.', 1)[1] if '.' in tracked_entity_id else tracked_entity_id }
   display_channel_id: "a"
-  display_channel_label: ${ "Channel B" if display_channel_id == "b" else "Channel A" }
+  display_channel_label: "Channel ${ display_channel_id | upper }"
+  # Position of the channel's LED in the chain. The 3-gang package sets it per channel; 1-gang and 2-gang use 0 and 1.
+  tracked_led_index: ${ indicator_b_index | default("1") if display_channel_id == "b" else indicator_c_index | default("2") if display_channel_id == "c" else indicator_a_index | default("0") }
   tracked_state_key: ${ tracked_entity_object_id | replace("-", "_") | replace("'", "") | replace(".", "_") | replace("/", "_") }
 
   indicator_tracked_state: "true"
@@ -45,8 +47,8 @@ light:
       - script.execute: indicator_tick
     segments:
       - id: indicator_led
-        from: ${ "1" if display_channel_id == "b" else "0" }
-        to: ${ "1" if display_channel_id == "b" else "0" }
+        from: ${ tracked_led_index }
+        to: ${ tracked_led_index }
 
 text_sensor:
   - platform: homeassistant

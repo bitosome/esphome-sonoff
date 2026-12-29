@@ -26,11 +26,25 @@ substitutions:
   default_channel_b_mode: "Coupled"
   default_channel_b_relay_target_mode: "Off"
 
+  channel_c_on_service: ""
+  channel_c_on_entity: ""
+
+  channel_c_off_service: ""
+  channel_c_off_entity: ""
+
+  channel_c_hold_service: ""
+  channel_c_hold_entity: ""
+
+  default_channel_c_mode: "Coupled"
+  default_channel_c_relay_target_mode: "Off"
+
+  sht4x_present: false
+
 packages:
   remote_package:
     url: https://github.com/bitosome/esphome-sonoff
     ref: main
     files:
-      - switchman_m5_1_gang.yaml
+      - switchman_m5_3_gang.yaml
       # - switchman_m5_sht4x.yaml
     refresh: 0s
